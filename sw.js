@@ -1,4 +1,4 @@
-const V="rome26-546cb90b2762";
+const V="rome26-bc0591a2a9a9";
 const SHELL=["./","index.html","manifest.webmanifest","icon-192.png","icon-180.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
